@@ -24,7 +24,10 @@ const s = status(data.seasons);
         <div class="label pref">{data.pref} · {data.area}</div>
         <span class="status" data-tone={s.tone} data-seasons={JSON.stringify(data.seasons)}>{s.label}</span>
       </div>
-      <h1>{data.title}</h1>
+      <hgroup>
+        <h1>{data.name}</h1>
+        {data.name !== data.title && <p class="official-name">{data.title}</p>}
+      </hgroup>
       <p class="muted">{data.description}</p>
       {
         data.note && (
@@ -101,6 +104,17 @@ const s = status(data.seasons);
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-weight: 700;
+  }
+  hgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .official-name {
+    font-size: var(--text-body-regular);
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--ink);
   }
   p {
     line-height: 1.7;
