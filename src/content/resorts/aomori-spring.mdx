@@ -22,7 +22,7 @@ facts:
   slope:
     tags: ["ロングコース", "全22コース"]
     max: 30
-  access: { hours: 4, note: "羽田から青森空港、空港からは予約したタクシー" }
+  access: { hours: 4, note: "羽田から青森空港、青森スプリングライナー（完全事前予約制）" }
 seasons:
   - label: "26-27"
     areas:
@@ -139,10 +139,10 @@ import RouteExamples from "../../components/RouteExamples.astro";
   <AccessCard
     slot="access"
     title="羽田からのアクセス"
-    summary="羽田から青森空港へ約1時間10分 · 空港からは予約したタクシーで移動"
+    summary="羽田から青森空港へ約1時間10分 · 青森空港 16:00 発 → ホテル 17:00 着"
   >
     <AccessRoute
-      summary="羽田から青森空港へ約1時間10分。ホテル手配の有料送迎はなく、タクシー会社へ直接予約する"
+      summary="羽田から青森空港へ約1時間10分。青森スプリングライナーは空港16:00発・ホテル17:00着の完全事前予約制"
       stops={[
         { label: "羽田空港", kind: "origin" },
         { label: "青森空港" },
@@ -150,13 +150,13 @@ import RouteExamples from "../../components/RouteExamples.astro";
       ]}
       legs={[
         { label: "航空便", duration: "約1時間10分" },
-        { label: "予約したタクシー", duration: "約80分" },
+        { label: "青森スプリングライナー\n完全事前予約制", duration: "約1時間" },
       ]}
     />
     <Note>
-      ホテル手配の有料送迎はなく、タクシー会社へ直接予約する。詳しくは
-      <a href="https://aomorispring.com/ja/access/">公式アクセス案内</a>
-      を確認（2026年11月30日確認）。
+      2026-27冬季の運行時刻は新青森駅 15:30 発 → 青森空港 16:00 発 → ホテル 17:00
+      着。完全事前予約制。詳しくは<a href="https://aomorispring.com/ja/access">公式アクセス案内</a>
+      を確認（2026年11月30日確認）。タクシーなら空港から約80分で、タクシー会社へ直接予約する。
     </Note>
     <div>
       <RouteExamples
