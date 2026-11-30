@@ -22,7 +22,7 @@ facts:
   slope:
     tags: ["ロングコース", "全22コース"]
     max: 30
-  access: { hours: 4, note: "羽田から青森空港、青森スプリングライナー（完全事前予約制）" }
+  access: { hours: 4, note: "羽田から青森空港、空港からは予約したタクシー" }
 seasons:
   - label: "26-27"
     areas:
@@ -103,7 +103,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
       { name: "1日券 スプリングシーズン", price: 7000, how: "3/8〜4/4" },
       { name: "午後券 スプリングシーズン", price: 5500, how: "3/8〜4/4" },
     ]}
-    asOf="2026-11-23"
+    asOf="2026-11-30"
   />
 </LiftList>
 
@@ -139,10 +139,10 @@ import RouteExamples from "../../components/RouteExamples.astro";
   <AccessCard
     slot="access"
     title="羽田からのアクセス"
-    summary="羽田から青森空港へ約1時間10分 · 青森空港 16:00 発 → ホテル 17:00 着"
+    summary="羽田から青森空港へ約1時間10分 · 空港からは予約したタクシーで移動"
   >
     <AccessRoute
-      summary="羽田から青森空港へ約1時間10分。青森スプリングライナーは空港16:00発・ホテル17:00着の完全事前予約制"
+      summary="羽田から青森空港へ約1時間10分。ホテル手配の有料送迎はなく、タクシー会社へ直接予約する"
       stops={[
         { label: "羽田空港", kind: "origin" },
         { label: "青森空港" },
@@ -150,13 +150,13 @@ import RouteExamples from "../../components/RouteExamples.astro";
       ]}
       legs={[
         { label: "航空便", duration: "約1時間10分" },
-        { label: "青森スプリングライナー\n完全事前予約制", duration: "約1時間" },
+        { label: "予約したタクシー", duration: "約80分" },
       ]}
     />
     <Note>
-      2026-27冬季の運行時刻は新青森駅 15:30 発 → 青森空港 16:00 発 → ホテル 17:00
-      着。完全事前予約制。詳しくは<a href="https://aomorispring.com/ja/access">公式アクセス案内</a>
-      を確認（2026年11月22日確認）。
+      ホテル手配の有料送迎はなく、タクシー会社へ直接予約する。詳しくは
+      <a href="https://aomorispring.com/ja/access/">公式アクセス案内</a>
+      を確認（2026年11月30日確認）。
     </Note>
     <div>
       <RouteExamples

@@ -76,11 +76,17 @@ import RouteExamples from "../../components/RouteExamples.astro";
     list={[
       { name: "1日券", price: 5000, how: "窓口" },
       { name: "5時間券", price: 4000, how: "窓口" },
+      { name: "午後ラスト券", price: 3500, how: "13:00〜ラスト" },
+      { name: "ファミリーチケット", price: 4000, how: "最大8名まで" },
     ]}
     lead="窓口の通常料金。"
-    asOf="2026-11-23"
+    asOf="2026-11-30"
   >
-    曜日によって割引があったりするので、現地のチケットセンターで確認する。
+    1日券は大人5,000円・シニア4,000円・子供2,500円。使用済み1日券3枚と引き換えで次の1日券が50%オフ（
+    <a href="https://www.onikoube.com/green/wp-content/uploads/2026/11/2026-2027%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3.pdf">
+      2026-27シーズン案内
+    </a>
+    ）。
   </LiftTicket>
 </LiftList>
 

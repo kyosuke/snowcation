@@ -148,7 +148,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
       { name: "通常1日券", price: 6500, how: "窓口" },
       { name: "午後券", price: 4900, how: "窓口" },
     ]}
-    asOf="2026-11-23"
+    asOf="2026-11-30"
   />
 </LiftList>
 
@@ -202,11 +202,11 @@ import RouteExamples from "../../components/RouteExamples.astro";
 
   <AccessCard slot="access" summary="最短 2時間48分 · 東京 7:12 発 → ホテル 10:00 着">
     <AccessRoute
-      summary="東京駅から東北新幹線で郡山駅へ約80〜100分、予約制シャトルバスでホテルへ約75分"
+      summary="東京駅から東北新幹線で郡山駅へ約80〜100分、予約制シャトルバスで南エリアまで約70分・ホテルまで約75分"
       stops={[{ label: "東京駅", kind: "origin" }, { label: "郡山駅" }, { label: "磐梯山温泉ホテル", kind: "hotel" }]}
       legs={[
         { label: "東北新幹線\nやまびこ / つばさ", duration: "約80〜100分" },
-        { label: "予約制シャトルバス", duration: "約75分" },
+        { label: "予約制シャトルバス", duration: "約75分（南エリアまで約70分）" },
       ]}
     />
     <Dl
@@ -216,7 +216,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
         ["ホテル発", "10:55 · 13:10 · 14:05（特定日）· 15:25 · 17:25"],
       ]}
     />
-    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの予約ページ</a>を確認（2026年11月23日確認）。会津バスは運行申請中と案内している。</Note>
+    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの時刻表</a>を確認（2026年11月30日確認）。会津バスは運行申請中と案内している。</Note>
     <div>
       <RouteExamples
         title="往路ルート例 · 7:12 東京発 → 10:00 ホテル着"
