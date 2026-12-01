@@ -20,10 +20,10 @@
   },
   "devDependencies": {
     "@iconify-json/material-symbols-light": "^1.2.102",
-    "@iconify-json/simple-icons": "^1.2.103",
-    "knip": "^6.48.0",
-    "oxfmt": "^0.79.0",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "knip": "^6.49.0",
+    "oxfmt": "^0.80.0",
     "unplugin-icons": "^24.0.0",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.169.0"
   }
 }
