@@ -68,6 +68,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
 
 <LiftList
   statusUrl={frontmatter.links.status}
+  note="バトウチェアは26-27シーズン無料（グローバルパーク利用はリフト1日券が必要）。"
   groups={[
     {
       name: "北エリア",
@@ -98,7 +99,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
           footrest: true,
           safetyBar: true,
         },
-        { name: "ファーストチェア", capacity: 2, length: 700 },
+        { name: "ファーストチェア", capacity: 2, length: 700, safetyBar: true },
         { name: "ホワイトバレーチェア", capacity: 2, length: 760 },
         {
           name: "ブラックバレーエクスプレス",
@@ -144,13 +145,19 @@ import RouteExamples from "../../components/RouteExamples.astro";
           { name: "5日分券", price: 20000, days: 5 },
         ],
       },
+      {
+        label: "WEB割",
+        from: "2026-12-14",
+        how: "アソビュー",
+        tickets: [{ name: "1日券", price: 5900 }],
+      },
       { label: "宿泊者割引", how: "ホテル予約で", tickets: [{ name: "1日券", price: 5500 }] },
     ]}
     list={[
       { name: "通常1日券", price: 6500, how: "窓口" },
       { name: "午後券", price: 4900, how: "窓口" },
     ]}
-    asOf="2026-11-30"
+    asOf="2026-12-07"
   />
 </LiftList>
 
@@ -160,8 +167,8 @@ import RouteExamples from "../../components/RouteExamples.astro";
   description="南エリアのゲレンデサイドに建つ、星野リゾート運営のホテル。「会津SAKE Bar」など、地元の文化を楽しめるアクティビティがある。"
 >
   <Card title="チェックイン・チェックアウト">
-    <Stats items={[{ label: "イン", value: "15:00" }, { label: "アウト", value: "14:00" }]} />
-    <Note>チェックアウトが14:00と遅いので、最終日も午前中しっかり滑ってから部屋で着替え・荷物整理ができる。</Note>
+    <Stats items={[{ label: "イン", value: "15:00" }, { label: "アウト", value: "11:00" }]} />
+    <Note>通常は11:00。12月12日〜4月4日（スキー場営業期間）は冬の宿泊者特典で14:00になり、最終日も午前中しっかり滑ってから部屋で着替え・荷物整理ができる。</Note>
   </Card>
   <Card title="ワーケーション環境">
     <Dl
@@ -188,7 +195,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
     quality="単純泉"
     facilities={["indoor", "sauna", "washing"]}
   >
-    宿泊者向けの無料のお茶、アイスキャンディサービスあり
+    宿泊者向けの無料のお茶、アイスキャンディサービスあり。女性大浴場のサウナは設備故障で休止中
   </OnsenInfo>
   <Card title="荷物の送り先">
     <p class="muted" style="font-size: var(--text-caption); line-height: 1.6">ヤマト運輸 クロネコメンバーズでの指定方法</p>
@@ -196,7 +203,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
       items={[
         ["宛名", "磐梯山温泉ホテル"],
         ["住所", "〒969-3302 福島県耶麻郡磐梯町大字更科 字清水平6838-68"],
-        ["電話", "0242-74-5102"],
+        ["電話", "0242-74-5100"],
       ]}
     />
     <Note>チェックイン日と宿泊代表者名の明記が必要。プレー日・荷物の内容欄を使って記載する。</Note>
@@ -213,12 +220,12 @@ import RouteExamples from "../../components/RouteExamples.astro";
     />
     <Dl
       items={[
-        ["シャトルバス", "郡山駅前 ⇔ ネコマ南エリア ⇔ ホテル · 大人片道 1,800円 · 要予約（発車15分前まで）· 2026年12月12日〜2027年4月4日 毎日運行（郡山発は12月13日から）"],
+        ["シャトルバス", "郡山駅前 ⇔ ネコマ南エリア ⇔ ホテル · 大人片道 1,800円 · 要予約（発車15分前まで）· 2026年12月12日〜2027年4月4日 毎日運行（12月12日は郡山駅発のみ、4月4日はホテル発のみ）"],
         ["郡山駅前発", "8:00（特定日）· 8:45 · 9:15 · 15:25"],
         ["ホテル発", "10:55 · 13:10 · 14:05（特定日）· 15:25 · 17:25"],
       ]}
     />
-    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの時刻表</a>を確認（2026年11月30日確認）。会津バスは運行申請中と案内している。</Note>
+    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの時刻表</a>を確認（2026年12月7日確認）。</Note>
     <div>
       <RouteExamples
         title="往路ルート例 · 7:12 東京発 → 10:00 ホテル着"
