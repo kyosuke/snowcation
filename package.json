@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "astro": "^7.4.2"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@iconify-json/material-symbols-light": "^1.2.102",
