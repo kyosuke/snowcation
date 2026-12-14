@@ -84,6 +84,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
       ],
     },
   ]}
+  note="イベント開催時のみ運行のアスペン・ペアリフト（1,007m）もある。"
 >
   <LiftTicket
     buy={{ label: "リフト券（公式）", url: "https://aomorispring.com/ja/ski/lift-passes" }}
@@ -92,7 +93,7 @@ import RouteExamples from "../../components/RouteExamples.astro";
         label: "初日のリフト券",
         condition: "JALプランには2日分のリフト券がつく",
         how: "前売りはWEB限定",
-        lead: "が、初日の分は別に買う。前売りは11/3までで、5枚を使い切れるなら最安。時間しだいで1日券か午後券",
+        lead: "が、初日の分は別に買う。時間しだいで1日券か午後券",
         tickets: [
           { name: "前売り 全日券5枚セット", price: 30000, days: 5, until: "2026-11-03" },
           { name: "1日券 レギュラーシーズン", price: 9400, sub: "12/12〜1/22、2/15〜3/7" },
@@ -105,8 +106,10 @@ import RouteExamples from "../../components/RouteExamples.astro";
       { name: "1日券 スプリングシーズン", price: 7000, how: "3/8〜4/4" },
       { name: "午後券 スプリングシーズン", price: 5500, how: "3/8〜4/4" },
     ]}
-    asOf="2026-11-30"
-  />
+    asOf="2026-12-14"
+  >
+    リフト券は1日1,200枚限定。購入時に指定した来場日のみ有効で、カレンダーから来場日を選んで購入する。ロックウッド・ホテル＆スパ宿泊者、シーズン券・各種前売り券の利用者は入場制限の対象外。
+  </LiftTicket>
 </LiftList>
 
 <HotelBand
