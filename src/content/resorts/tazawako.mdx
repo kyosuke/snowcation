@@ -82,24 +82,23 @@ import RouteExamples from "../../components/RouteExamples.astro";
   ]}
 >
   <LiftTicket
-    buy={{ label: "申込書（公式）", url: "https://www.tazawako-ski.com/post-5866/" }}
-    groups={[
-      {
-        label: "1日券か5枚セット",
-        condition: "5枚セットは11/30まで",
-        lead: "、限定300セットで1枚4,800円。申込書をメールかFAXで送ると代引で届く（送料と手数料はスキー場負担）。5日滑らないなら窓口で1日券か5時間券",
-        tickets: [
-          { name: "1日券", price: 5800, sub: "窓口" },
-          { name: "5時間券", price: 5300, sub: "窓口" },
-          { name: "1日券5枚セット", price: 24000, days: 5, until: "2026-11-30" },
-        ],
-      },
+    buy={{ label: "リフト券（公式）", url: "https://www.tazawako-ski.com/lif/" }}
+    groups={[]}
+    list={[
+      { name: "1日券", price: 5800, how: "窓口" },
+      { name: "5時間券", price: 5300, how: "窓口" },
     ]}
-    list={[]}
-    asOf="2026-11-23"
+    lead="窓口の通常料金。"
+    asOf="2026-12-14"
   >
     去年は秋田冬アソビ割で、平日1日券＋食事券1,500円分（6,800円）が50%オフの3,400円だった（11/1発売、アソビューで購入）。今季分は公式ページで確認できていない（2026年11月30日確認）。
   </LiftTicket>
+  <Card title="スクール">
+    <p style="font-size: var(--text-body-weak); line-height: 1.6">
+      秋田県スキー連盟主催、田沢湖スキー学校が指導する教室を2027年1月9日（土）に開催（定員10名）。対象はスキー未経験か1人でリフトに乗って滑れない小学生〜中学生、時間は10時〜12時・13時〜15時の1日1レッスンで、指導料無料（用具は各自）。申込期限は2026年12月27日（日）、申込書をFAXかメールで送る。
+      <a href="https://www.tazawako-ski.com/post-5449/">詳細・申込書（公式）</a>
+    </p>
+  </Card>
 </LiftList>
 
 <HotelBand
