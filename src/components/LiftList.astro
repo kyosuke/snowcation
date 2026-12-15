@@ -10,7 +10,7 @@ interface Lift {
   footrest?: boolean;
   safetyBar?: boolean;
   cabin?: "narrow" | "standard" | "wide";
-  rack?: boolean; // 板を外付けラックに入れるゴンドラ
+  rack?: boolean | "ski"; // 板を外付けラックに入れるゴンドラ
   hours?: string;
 }
 
@@ -32,7 +32,7 @@ const row = (l: Lift) => {
   const type = l.type ?? "fixed";
   const minutes = Math.round(l.length / SPEED[type] / 60);
   const chips = [
-    ...(l.rack ? ["板は外付けラック"] : []),
+    ...(l.rack ? [l.rack === "ski" ? "スキーは外付けラック" : "板は外付けラック"] : []),
     ...(l.hood ? ["フード"] : []),
     ...(l.footrest ? ["足置き"] : []),
     ...(l.safetyBar ? ["安全バー"] : []),
