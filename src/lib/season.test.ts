@@ -62,6 +62,65 @@ const period = [{ name: "全面", kind: "on" as const, start: "2026-12-01", end:
 const oneDay = { start: "2026-12-18", end: "2026-12-18" };
 const multiDay = { start: "2026-12-17", end: "2026-12-19" };
 const closureSeason = (areas: Season["areas"]): Season[] => [{ label: "test", areas }];
+assert.deepEqual(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-12-01",
+  ),
+  { label: "終日クローズ", tone: "closed" },
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-11-30",
+  ).label,
+  "12/2 オープン予定",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-12-02",
+  ).label,
+  "営業中",
+);
+assert.deepEqual(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2026-12-31",
+  ),
+  { label: "終日クローズ", tone: "closed" },
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2026-12-30",
+  ).label,
+  "営業中",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2027-01-01",
+  ).label,
+  "シーズン終了",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2027-01-05", end: "2027-01-05" }] }]),
+    "2027-01-05",
+  ).label,
+  "シーズン終了",
+);
+assert.equal(
+  status(
+    closureSeason([
+      { periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] },
+      { periods: period, closures: [{ start: "2026-12-01", end: "2026-12-03" }] },
+    ]),
+    "2026-12-01",
+  ).label,
+  "12/2 オープン予定",
+);
 assert.equal(
   status(closureSeason([{ periods: period, closures: [multiDay] }]), "2026-12-18").label,
   "休業中",

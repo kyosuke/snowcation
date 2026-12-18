@@ -1,4 +1,4 @@
-type Kind = "pre" | "on" | "spring";
+export type Kind = "pre" | "on" | "spring";
 
 export interface Period {
   name: string;
@@ -54,6 +54,16 @@ export function status(seasons: Season[], t = today()) {
   const postponed = season?.areas.some((a) => a.closures.some((c) => !c.end && c.start <= t));
   if (season && postponed && !isOpen(season, t))
     return { label: "オープン延期・開始日未定", tone: "closed" };
+  if (season && !isOpen(season, t)) {
+    const areas = season.areas.filter((a) => a.periods.some((p) => p.start <= t && t <= p.end));
+    const oneDayClosure =
+      areas.length > 0 &&
+      areas.every((a) => {
+        const closures = a.closures.filter((c) => c.start <= t && (!c.end || t <= c.end));
+        return closures.every((c) => c.end === c.start);
+      });
+    if (oneDayClosure) return { label: "終日クローズ", tone: "closed" };
+  }
   const openDays: string[] = [];
   for (let d = first; d && last && d <= last; d = nextDay(d))
     if (isOpen(season, d)) openDays.push(d);
@@ -63,17 +73,10 @@ export function status(seasons: Season[], t = today()) {
       ? { label: `${md(first)} オープン予定`, tone: "pre" }
       : { label: "シーズン前", tone: "off" };
   if (t < open) return { label: `${md(open)} オープン予定`, tone: "pre" };
-  if (t <= close) {
-    if (isOpen(season, t)) return { label: "営業中", tone: "open" };
-    const areas = season.areas.filter((a) => a.periods.some((p) => p.start <= t && t <= p.end));
-    const oneDayClosure =
-      areas.length > 0 &&
-      areas.every((a) => {
-        const closures = a.closures.filter((c) => c.start <= t && (!c.end || t <= c.end));
-        return closures.every((c) => c.end === c.start);
-      });
-    return { label: oneDayClosure ? "終日クローズ" : "休業中", tone: "closed" };
-  }
+  if (t <= close)
+    return isOpen(season, t)
+      ? { label: "営業中", tone: "open" }
+      : { label: "休業中", tone: "closed" };
   return Number(t.slice(5, 7)) >= nextSeasonAnnouncementMonth
     ? { label: "シーズン前", tone: "off" }
     : { label: "シーズン終了", tone: "closed" };
