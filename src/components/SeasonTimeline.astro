@@ -46,7 +46,7 @@ const closureSegments = closures.map((c) => {
 
 const todayPct = todayPosition(axisStart.getTime(), axisEnd.getTime());
 const range = (p: { start: string; end: string }) => `${md(p.start)}〜${md(p.end)}`;
-const closureRange = (c: { start: string; end?: string }) => `${md(c.start)}〜${c.end ? md(c.end) : "未定"}`;
+const closureRange = (c: { start: string; end?: string }) => c.end === c.start ? md(c.start) : `${md(c.start)}〜${c.end ? md(c.end) : "未定"}`;
 ---
 
 <div class="timeline" data-axis-start={axisStart.getTime()} data-axis-end={axisEnd.getTime()}>
