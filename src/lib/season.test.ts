@@ -25,13 +25,151 @@ const label = (t: string) => status(grandecoSeasonWithDelayedOpening, t).label;
 assert.equal(label("2026-11-20"), "11/24 オープン予定");
 assert.equal(label("2026-11-22"), "11/24 オープン予定");
 assert.equal(label("2026-11-24"), "営業中");
-assert.equal(label("2027-01-10"), "休業中");
+assert.equal(label("2027-01-10"), "終日クローズ");
 assert.equal(label("2027-04-04"), "営業中");
 assert.equal(label("2027-04-05"), "シーズン終了");
 assert.equal(label("2027-06-30"), "シーズン終了");
 assert.equal(label("2027-07-01"), "シーズン前");
 assert.equal(label("2027-08-01"), "シーズン前");
 assert.equal(status([], "2026-11-22").label, "シーズン前");
+
+const grandeco26_27: Season[] = [
+  {
+    label: "26-27",
+    areas: [
+      {
+        periods: [
+          { name: "プレシーズン", kind: "pre", start: "2026-11-21", end: "2026-12-11" },
+          { name: "オンシーズン", kind: "on", start: "2026-12-12", end: "2027-03-22" },
+          { name: "春シーズン", kind: "spring", start: "2027-03-23", end: "2027-04-11" },
+        ],
+        closures: [
+          { start: "2026-11-21", end: "2026-11-30", reason: "オープン延期" },
+          { start: "2026-12-18", end: "2026-12-18", reason: "臨時クローズ" },
+        ],
+      },
+    ],
+  },
+];
+assert.equal(status(grandeco26_27, "2026-12-17").label, "営業中");
+assert.deepEqual(status(grandeco26_27, "2026-12-18"), {
+  label: "終日クローズ",
+  tone: "closed",
+});
+assert.equal(status(grandeco26_27, "2026-12-19").label, "営業中");
+
+const period = [{ name: "全面", kind: "on" as const, start: "2026-12-01", end: "2026-12-31" }];
+const oneDay = { start: "2026-12-18", end: "2026-12-18" };
+const multiDay = { start: "2026-12-17", end: "2026-12-19" };
+const closureSeason = (areas: Season["areas"]): Season[] => [{ label: "test", areas }];
+assert.deepEqual(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-12-01",
+  ),
+  { label: "終日クローズ", tone: "closed" },
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-11-30",
+  ).label,
+  "12/2 オープン予定",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
+    "2026-12-02",
+  ).label,
+  "営業中",
+);
+assert.deepEqual(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2026-12-31",
+  ),
+  { label: "終日クローズ", tone: "closed" },
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2026-12-30",
+  ).label,
+  "営業中",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2026-12-31", end: "2026-12-31" }] }]),
+    "2027-01-01",
+  ).label,
+  "シーズン終了",
+);
+assert.equal(
+  status(
+    closureSeason([{ periods: period, closures: [{ start: "2027-01-05", end: "2027-01-05" }] }]),
+    "2027-01-05",
+  ).label,
+  "シーズン終了",
+);
+assert.equal(
+  status(
+    closureSeason([
+      { periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] },
+      { periods: period, closures: [{ start: "2026-12-01", end: "2026-12-03" }] },
+    ]),
+    "2026-12-01",
+  ).label,
+  "12/2 オープン予定",
+);
+assert.equal(
+  status(closureSeason([{ periods: period, closures: [multiDay] }]), "2026-12-18").label,
+  "休業中",
+);
+assert.equal(
+  status(
+    closureSeason([
+      { periods: period, closures: [oneDay] },
+      { periods: period, closures: [multiDay] },
+    ]),
+    "2026-12-18",
+  ).label,
+  "休業中",
+);
+assert.equal(
+  status(
+    closureSeason([
+      { periods: period, closures: [oneDay] },
+      { periods: period, closures: [oneDay] },
+    ]),
+    "2026-12-18",
+  ).label,
+  "終日クローズ",
+);
+assert.equal(
+  status(
+    closureSeason([
+      { periods: period, closures: [oneDay] },
+      { periods: period, closures: [] },
+    ]),
+    "2026-12-18",
+  ).label,
+  "営業中",
+);
+assert.equal(
+  status(
+    closureSeason([
+      {
+        periods: [
+          { ...period[0], end: "2026-12-17" },
+          { ...period[0], start: "2026-12-19" },
+        ],
+        closures: [],
+      },
+    ]),
+    "2026-12-18",
+  ).label,
+  "休業中",
+);
 
 const unknownReopenDate: Season[] = [
   {

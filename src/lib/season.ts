@@ -54,6 +54,16 @@ export function status(seasons: Season[], t = today()) {
   const postponed = season?.areas.some((a) => a.closures.some((c) => !c.end && c.start <= t));
   if (season && postponed && !isOpen(season, t))
     return { label: "オープン延期・開始日未定", tone: "closed" };
+  if (season && !isOpen(season, t)) {
+    const areas = season.areas.filter((a) => a.periods.some((p) => p.start <= t && t <= p.end));
+    const oneDayClosure =
+      areas.length > 0 &&
+      areas.every((a) => {
+        const closures = a.closures.filter((c) => c.start <= t && (!c.end || t <= c.end));
+        return closures.every((c) => c.end === c.start);
+      });
+    if (oneDayClosure) return { label: "終日クローズ", tone: "closed" };
+  }
   const openDays: string[] = [];
   for (let d = first; d && last && d <= last; d = nextDay(d))
     if (isOpen(season, d)) openDays.push(d);
