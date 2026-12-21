@@ -148,6 +148,14 @@ import RouteExamples from "../../components/RouteExamples.astro";
         ],
       },
       {
+        label: "雪ごい特価",
+        from: "2026-12-14",
+        until: "2026-12-25",
+        how: "アソビュー · WEB事前購入限定 · 別途IC保証金500円",
+        lead: "、WEB事前購入限定で窓口では買えない。別途IC保証金500円が必要。ICカード返却時に同価格で1回買えるクーポンが付く",
+        tickets: [{ name: "1日券", price: 4400 }],
+      },
+      {
         label: "WEB割",
         from: "2026-12-14",
         how: "アソビュー",
@@ -160,7 +168,10 @@ import RouteExamples from "../../components/RouteExamples.astro";
       { name: "午後券", price: 4900, how: "窓口" },
     ]}
     asOf="2026-12-07"
-  />
+  >
+    雪ごい特価は<a href="https://www.nekoma.co.jp/feature/yukigoi2026/">特集ページ</a>と
+    <a href="https://www.nekoma.co.jp/price/">料金表</a>で確認（2026年12月21日確認）。
+  </LiftTicket>
 </LiftList>
 
 <HotelBand
@@ -223,11 +234,12 @@ import RouteExamples from "../../components/RouteExamples.astro";
     <Dl
       items={[
         ["シャトルバス", "郡山駅前 ⇔ ネコマ南エリア ⇔ 磐梯山温泉ホテル ⇔ BunkLodge NEKOMA · 大人片道 1,800円 · 要予約（発車15分前まで）· BunkLodgeはホテルの先、2027年1月12日〜3月7日の営業日のみ停車 · 2026年12月12日〜2027年4月4日 毎日運行（12月12日は郡山駅発のみ、4月4日はホテル発のみ）"],
+        ["北エリア臨時無料シャトル", "南エリア 8:50 発 · 猪苗代駅 9:20 発 → 北エリア 10:00 着 · 北エリア 15:45 発 · 2026年12月19日〜25日運行 · 郡山駅 8:29 発・猪苗代駅 9:09 着の磐越西線に接続 · 事前予約制・座席数に限り · 磐梯山温泉ホテル宿泊者は宿泊者専用シャトル（要予約・無料）を利用"],
         ["郡山駅前発", "8:00（特定日）· 8:45 · 9:15 · 15:25"],
         ["ホテル発", "10:55 · 13:10 · 14:05（特定日）· 15:25 · 17:25"],
       ]}
     />
-    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの時刻表</a>、<a href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/">BunkLodge NEKOMA</a>を確認（2026年12月14日確認）。</Note>
+    <Note>時刻・料金・運行期間は<a href="https://www.nekoma.co.jp/access/">公式アクセス案内</a>と<a href="https://www.aizubus.com/sightseeing/bus/nekoma-line">会津バスの時刻表</a>、<a href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/">BunkLodge NEKOMA</a>を確認（2026年12月14日確認）。北エリア臨時便は<a href="https://www.nekoma.co.jp/feature/extra-shuttle/">公式案内</a>を確認（2026年12月21日確認）。</Note>
     <div>
       <RouteExamples
         title="往路ルート例 · 7:12 東京発 → 10:00 ホテル着"
