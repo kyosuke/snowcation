@@ -39,13 +39,13 @@ const grandeco26_27: Season[] = [
     areas: [
       {
         periods: [
-          { name: "プレシーズン", kind: "pre", start: "2026-11-21", end: "2026-12-11" },
-          { name: "オンシーズン", kind: "on", start: "2026-12-12", end: "2027-03-22" },
+          { name: "プレシーズン", kind: "pre", start: "2026-11-21", end: "2026-12-25" },
+          { name: "オンシーズン", kind: "on", start: "2026-12-26", end: "2027-03-22" },
           { name: "春シーズン", kind: "spring", start: "2027-03-23", end: "2027-04-11" },
         ],
         closures: [
-          { start: "2026-11-21", end: "2026-11-30", reason: "オープン延期" },
-          { start: "2026-12-18", end: "2026-12-18", reason: "臨時クローズ" },
+          { start: "2026-11-21", end: "2026-11-30", reason: "北塩原村区域停電" },
+          { start: "2026-12-18", end: "2026-12-18", reason: "強風" },
         ],
       },
     ],
@@ -57,6 +57,9 @@ assert.deepEqual(status(grandeco26_27, "2026-12-18"), {
   tone: "closed",
 });
 assert.equal(status(grandeco26_27, "2026-12-19").label, "営業中");
+assert.equal(status(grandeco26_27, "2026-12-21").label, "営業中");
+assert.equal(status(grandeco26_27, "2026-12-25").label, "営業中");
+assert.equal(status(grandeco26_27, "2026-12-26").label, "営業中");
 
 const period = [{ name: "全面", kind: "on" as const, start: "2026-12-01", end: "2026-12-31" }];
 const oneDay = { start: "2026-12-18", end: "2026-12-18" };
