@@ -11,22 +11,23 @@ const { title, open = false, columns } = Astro.props;
 ---
 
 <details open={open}>
-  <summary><span>{title}</span><IconChevron class="chev" aria-hidden="true" /></summary>
+  <summary>
+    <span>{title}</span>
+    <IconChevron class="chev" aria-hidden="true" />
+  </summary>
   <div class="cols">
-    {
-      columns.map((c) => (
-        <div class="col">
-          {c.label && <div class="label">{c.label}</div>}
-          {c.legs.map((l) => (
-            <div class="leg">
-              <span class="chip">{l.mode}</span>
-              <span class="time">{l.time}</span>
-              {l.note && <span class="lnote">{l.note}</span>}
-            </div>
-          ))}
-        </div>
-      ))
-    }
+    {columns.map((c) => (
+      <div class="col">
+        {c.label && <div class="label">{c.label}</div>}
+        {c.legs.map((l) => (
+          <div class="leg">
+            <span class="chip">{l.mode}</span>
+            <span class="time">{l.time}</span>
+            {l.note && <span class="lnote">{l.note}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
 </details>
 

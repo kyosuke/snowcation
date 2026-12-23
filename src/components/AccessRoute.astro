@@ -43,54 +43,53 @@ const hasRow2 = branches.length > 0;
     class:list={["route", { two: hasRow2 }]}
     style={`grid-template-columns: ${stops.map(() => "auto").join(" minmax(150px, 1fr) ")}`}
   >
-    {
-      stops.map((s, i) => (
-        <>
-          <div class="stop" data-kind={s.kind}>
-            {s.label}
-            {s.stay && (
-              <div class="stay">
-                <span class="pill">{s.stay}</span>
-              </div>
-            )}
-          </div>
-          {i < legs.length && (
-            <div class="leg">
-              <div class:list={["line", { dashed: legs[i].dashed }]} aria-hidden="true" />
-              <div class="legname" set:html={legs[i].label.replace("\n", "<br>")} />
-              <div class="pill-wrap">
-                <span class="pill">{legs[i].duration}</span>
-              </div>
+    {stops.map((s, i) => (
+      <>
+        <div class="stop" data-kind={s.kind}>
+          {s.label}
+          {s.stay && (
+            <div class="stay">
+              <span class="pill">{s.stay}</span>
             </div>
           )}
-        </>
-      ))
-    }
-    {
-      hasRow2 &&
-        row2.map((c) =>
-          c ? (
-            <div class="leg">
-              {c.up && <div class="line up" aria-hidden="true" />}
-              {c.left && c.right ? (
-                <div class="line dashed" aria-hidden="true" />
-              ) : (
-                <div class:list={["line dashed", c.left ? "half-left" : "half-right"]} aria-hidden="true" />
-              )}
-              {c.label && (
-                <>
-                  <div class="legname" set:html={c.label.label.replace("\n", "<br>")} />
-                  <div class="pill-wrap">
-                    <span class="pill">{c.label.duration}</span>
-                  </div>
-                </>
-              )}
+        </div>
+        {i < legs.length && (
+          <div class="leg">
+            <div class:list={["line", { dashed: legs[i].dashed }]} aria-hidden="true" />
+            <div class="legname" set:html={legs[i].label.replace("\n", "<br>")} />
+            <div class="pill-wrap">
+              <span class="pill">{legs[i].duration}</span>
             </div>
-          ) : (
-            <div />
-          ),
-        )
-    }
+          </div>
+        )}
+      </>
+    ))}
+    {hasRow2 &&
+      row2.map((c) =>
+        c ? (
+          <div class="leg">
+            {c.up && <div class="line up" aria-hidden="true" />}
+            {c.left && c.right ? (
+              <div class="line dashed" aria-hidden="true" />
+            ) : (
+              <div
+                class:list={["line dashed", c.left ? "half-left" : "half-right"]}
+                aria-hidden="true"
+              />
+            )}
+            {c.label && (
+              <>
+                <div class="legname" set:html={c.label.label.replace("\n", "<br>")} />
+                <div class="pill-wrap">
+                  <span class="pill">{c.label.duration}</span>
+                </div>
+              </>
+            )}
+          </div>
+        ) : (
+          <div />
+        ),
+      )}
   </div>
 </div>
 

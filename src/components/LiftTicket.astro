@@ -35,7 +35,13 @@ const { who = "大人", groups, list, asOf, buy, lead } = Astro.props;
 const t = today();
 const yen = (n: number) => Math.round(n).toLocaleString("ja-JP");
 const when = (g: Group) =>
-  g.from && g.until ? `${md(g.from)}〜${md(g.until)}` : g.until ? `${md(g.until)}まで` : g.from ? `${md(g.from)}〜` : undefined;
+  g.from && g.until
+    ? `${md(g.from)}〜${md(g.until)}`
+    : g.until
+      ? `${md(g.until)}まで`
+      : g.from
+        ? `${md(g.from)}〜`
+        : undefined;
 const where = (g: Group) => [when(g), g.how].filter(Boolean).join(" · ");
 
 const alive = groups
@@ -64,23 +70,28 @@ const asOfLabel = `${Number(asOf.slice(0, 4))}年${Number(asOf.slice(5, 7))}月$
       <h3 class="h3">リフト券</h3>
       <span class="who">{who}</span>
     </div>
-    {buy && <Button href={buy.url} variant="outline">{buy.label}</Button>}
+    {buy && (
+      <Button href={buy.url} variant="outline">
+        {buy.label}
+      </Button>
+    )}
   </div>
   <p class="lead">
-    {best.until && `いま買うなら${best.label}。`}{bold && <strong>{bold}</strong>}{best.lead}
+    {best.until && `いま買うなら${best.label}。`}
+    {bold && <strong>{bold}</strong>}
+    {best.lead}
   </p>
   <div class="tiles">
-    {
-      best.tickets.map((k) => (
-        <div class="tile">
-          <div class="label">{k.name}</div>
-          <div class="stat-value">
-            {yen(k.price)}<span class="stat-unit">円</span>
-          </div>
-          <div class="sub">{k.sub ?? `1日あたり ${yen(k.price / (k.days ?? 1))}円`}</div>
+    {best.tickets.map((k) => (
+      <div class="tile">
+        <div class="label">{k.name}</div>
+        <div class="stat-value">
+          {yen(k.price)}
+          <span class="stat-unit">円</span>
         </div>
-      ))
-    }
+        <div class="sub">{k.sub ?? `1日あたり ${yen(k.price / (k.days ?? 1))}円`}</div>
+      </div>
+    ))}
   </div>
   <dl class="rows nums" style={rows.length ? undefined : "display: none"}>
     {rows.map((r) => (
@@ -91,13 +102,11 @@ const asOfLabel = `${Number(asOf.slice(0, 4))}年${Number(asOf.slice(5, 7))}月$
       </>
     ))}
   </dl>
-  {
-    Astro.slots.has("default") && (
-      <Note>
-        <slot />
-      </Note>
-    )
-  }
+  {Astro.slots.has("default") && (
+    <Note>
+      <slot />
+    </Note>
+  )}
   <p class="foot">{asOfLabel}時点の情報。</p>
 </div>
 
@@ -148,7 +157,18 @@ const asOfLabel = `${Number(asOf.slice(0, 4))}年${Number(asOf.slice(5, 7))}月$
     const rest = alive.slice(1).map((g) => ({
       name: g.tickets.length > 1 ? `${g.label} ${g.tickets[0].name}` : g.label,
       price: g.tickets[0].price,
-      where: [g.from && g.until ? `${md(g.from)}〜${md(g.until)}` : g.until ? `${md(g.until)}まで` : g.from ? `${md(g.from)}〜` : undefined, g.how].filter(Boolean).join(" · "),
+      where: [
+        g.from && g.until
+          ? `${md(g.from)}〜${md(g.until)}`
+          : g.until
+            ? `${md(g.until)}まで`
+            : g.from
+              ? `${md(g.from)}〜`
+              : undefined,
+        g.how,
+      ]
+        .filter(Boolean)
+        .join(" · "),
     }));
     const bold = best.until ? `${md(best.until)}まで` : best.condition;
 

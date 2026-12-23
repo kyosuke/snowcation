@@ -15,28 +15,36 @@ const s = status(data.seasons);
 ---
 
 <div class="hero">
-  <Image src={data.image} alt={data.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" />
+  <Image
+    src={data.image}
+    alt={data.imageAlt}
+    widths={[768, 1280, 1536]}
+    sizes="100vw"
+    loading="eager"
+  />
   <div class="fade" aria-hidden="true"></div>
   <Nav variant="inner" />
   <div class="card-wrap">
     <div class="card glass">
       <div class="row">
-        <div class="label pref">{data.pref} · {data.area}</div>
-        <span class="status" data-tone={s.tone} data-seasons={JSON.stringify(data.seasons)}>{s.label}</span>
+        <div class="label pref">
+          {data.pref} · {data.area}
+        </div>
+        <span class="status" data-tone={s.tone} data-seasons={JSON.stringify(data.seasons)}>
+          {s.label}
+        </span>
       </div>
       <hgroup>
         <h1>{data.name}</h1>
         {data.name !== data.title && <p class="official-name">{data.title}</p>}
       </hgroup>
       <p class="muted">{data.description}</p>
-      {
-        data.note && (
-          <div class="hero-note">
-            <IconInfo aria-hidden="true" />
-            <span>{data.note}</span>
-          </div>
-        )
-      }
+      {data.note && (
+        <div class="hero-note">
+          <IconInfo aria-hidden="true" />
+          <span>{data.note}</span>
+        </div>
+      )}
       <div class="actions">
         <Button href={data.links.site}>公式サイト</Button>
         <Button href={data.links.yukiyama} variant="glass">yukiyama</Button>

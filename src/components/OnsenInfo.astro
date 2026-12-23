@@ -31,10 +31,22 @@ const chips = [...facilities, ...amenities].map((k) => labels[k]);
     {badge && <span class="chip">{badge}</span>}
   </div>
   <dl class="dl nums">
-    <dt>時間</dt><dd>{hours}</dd>
-    {quality && <><dt>泉質</dt><dd>{quality}</dd></>}
+    <dt>時間</dt>
+    <dd>{hours}</dd>
+    {quality && (
+      <>
+        <dt>泉質</dt>
+        <dd>{quality}</dd>
+      </>
+    )}
   </dl>
-  {chips.length > 0 && <div class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</div>}
+  {chips.length > 0 && (
+    <div class="chips">
+      {chips.map((c) => (
+        <span class="chip">{c}</span>
+      ))}
+    </div>
+  )}
   <slot />
 </div>
 
