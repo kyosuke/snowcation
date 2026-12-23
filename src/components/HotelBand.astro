@@ -17,11 +17,16 @@ const { name, url, description, kicker = "スキーイン・スキーアウト" 
     <div class="head">
       <div class="label kicker">{kicker}</div>
       <h2 id="h-hotel">
-        <a href={url} target="_blank" rel="noopener">{name}<IconOpen aria-hidden="true" /></a>
+        <a href={url} target="_blank" rel="noopener">
+          {name}
+          <IconOpen aria-hidden="true" />
+        </a>
       </h2>
       <p class="muted">{description}</p>
     </div>
-    <div class="grid"><slot /></div>
+    <div class="grid">
+      <slot />
+    </div>
     <slot name="access" />
   </div>
 </section>

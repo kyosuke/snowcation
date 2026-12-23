@@ -5,22 +5,20 @@ interface Props {
 ---
 
 <div class="stats">
-  {
-    Astro.props.items.map((s) => (
-      <div>
-        <div class="label">{s.label}</div>
-        <div class="stat-value">
-          {(Array.isArray(s.value) ? s.value : [s.value]).map((v, i) => (
-            <>
-              {i > 0 && <span class="stat-unit">/</span>} {v}
-            </>
-          ))}
-          {s.unit && <span class="stat-unit"> {s.unit}</span>}
-          {s.strike && <span class="stat-unit strike"> {s.strike}</span>}
-        </div>
+  {Astro.props.items.map((s) => (
+    <div>
+      <div class="label">{s.label}</div>
+      <div class="stat-value">
+        {(Array.isArray(s.value) ? s.value : [s.value]).map((v, i) => (
+          <>
+            {i > 0 && <span class="stat-unit">/</span>} {v}
+          </>
+        ))}
+        {s.unit && <span class="stat-unit"> {s.unit}</span>}
+        {s.strike && <span class="stat-unit strike"> {s.strike}</span>}
       </div>
-    ))
-  }
+    </div>
+  ))}
 </div>
 
 <style>

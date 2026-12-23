@@ -13,17 +13,27 @@ const resorts = (await getCollection("resorts")).sort((a, b) => a.data.order - b
 <Base title="Snowcation" description={tagline}>
   <div class="hero">
     <svg aria-hidden="true" class="grain">
-      <filter id="grain"
-        ><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix
-          type="saturate"
-          values="0"></feColorMatrix></filter
-      >
+      <filter id="grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.9"
+          numOctaves="2"
+          stitchTiles="stitch"
+        ></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
       <rect width="100%" height="100%" filter="url(#grain)" opacity="0.5"></rect>
     </svg>
     <div class="fade" aria-hidden="true"></div>
     <Nav variant="top" />
     <header>
-      <Image src={logo} alt="Snowcationのロゴ。雪山とホテルを囲む紙細工の円" widths={[200, 400]} sizes="200px" loading="eager" />
+      <Image
+        src={logo}
+        alt="Snowcationのロゴ。雪山とホテルを囲む紙細工の円"
+        widths={[200, 400]}
+        sizes="200px"
+        loading="eager"
+      />
       <div class="title">
         <h1>snowcation</h1>
         <p>{tagline}</p>
@@ -32,7 +42,11 @@ const resorts = (await getCollection("resorts")).sort((a, b) => a.data.order - b
   </div>
 
   <main class="container">
-    <div class="grid">{resorts.map((r) => <ResortCard resort={r} />)}</div>
+    <div class="grid">
+      {resorts.map((r) => (
+        <ResortCard resort={r} />
+      ))}
+    </div>
   </main>
 </Base>
 

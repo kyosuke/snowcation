@@ -15,7 +15,8 @@ const first = parseStart(periods[0].start);
 const baseYear = first.getMonth() >= 6 ? first.getFullYear() : first.getFullYear() - 1;
 const axisStart = new Date(baseYear, 10, 1);
 const axisEnd = new Date(baseYear + 1, 5, 1);
-const pct = (d: Date) => ((d.getTime() - axisStart.getTime()) / (axisEnd.getTime() - axisStart.getTime())) * 100;
+const pct = (d: Date) =>
+  ((d.getTime() - axisStart.getTime()) / (axisEnd.getTime() - axisStart.getTime())) * 100;
 
 const monthStarts = Array.from({ length: 7 }, (_, i) => new Date(baseYear, 10 + i, 1));
 const monthLabels = monthStarts.map((d, i) => ({
@@ -32,7 +33,9 @@ const segments = periods.map((p, i) => {
     left,
     width: right - left,
     radius: `${i === 0 ? 8 : 0}px ${i === periods.length - 1 ? 8 : 0}px ${i === periods.length - 1 ? 8 : 0}px ${i === 0 ? 8 : 0}px`,
-    lines: boundaries.filter((b) => b > left && b < right).map((b) => ((b - left) / (right - left)) * 100),
+    lines: boundaries
+      .filter((b) => b > left && b < right)
+      .map((b) => ((b - left) / (right - left)) * 100),
   };
 });
 
@@ -46,55 +49,59 @@ const closureSegments = closures.map((c) => {
 
 const todayPct = todayPosition(axisStart.getTime(), axisEnd.getTime());
 const range = (p: { start: string; end: string }) => `${md(p.start)}〜${md(p.end)}`;
-const closureRange = (c: { start: string; end?: string }) => c.end === c.start ? md(c.start) : `${md(c.start)}〜${c.end ? md(c.end) : "未定"}`;
+const closureRange = (c: { start: string; end?: string }) =>
+  c.end === c.start ? md(c.start) : `${md(c.start)}〜${c.end ? md(c.end) : "未定"}`;
 ---
 
 <div class="timeline" data-axis-start={axisStart.getTime()} data-axis-end={axisEnd.getTime()}>
   {name && <h3 class="h3">{name}</h3>}
   <div class="track">
-    {boundaries.map((b) => <div class="gridline" style={`left: ${b}%`} aria-hidden="true" />)}
-    {
-      segments.map((s) => (
-        <div
-          class="seg"
-          data-kind={s.kind}
-          style={`left: ${s.left}%; width: ${s.width}%; border-radius: ${s.radius}`}
-          title={`${s.name} ${range(s)}`}
-        >
-          {s.lines.map((l) => (
-            <div class="inline" style={`left: ${l}%`} aria-hidden="true" />
-          ))}
-        </div>
-      ))
-    }
-    {
-      closureSegments.map((c) => (
-        <div
-          class="closure"
-          style={`left: ${c.left}%; width: ${c.width}%; border-radius: ${c.radius}`}
-          title={`クローズ ${closureRange(c)}`}
-        />
-      ))
-    }
+    {boundaries.map((b) => (
+      <div class="gridline" style={`left: ${b}%`} aria-hidden="true" />
+    ))}
+    {segments.map((s) => (
+      <div
+        class="seg"
+        data-kind={s.kind}
+        style={`left: ${s.left}%; width: ${s.width}%; border-radius: ${s.radius}`}
+        title={`${s.name} ${range(s)}`}
+      >
+        {s.lines.map((l) => (
+          <div class="inline" style={`left: ${l}%`} aria-hidden="true" />
+        ))}
+      </div>
+    ))}
+    {closureSegments.map((c) => (
+      <div
+        class="closure"
+        style={`left: ${c.left}%; width: ${c.width}%; border-radius: ${c.radius}`}
+        title={`クローズ ${closureRange(c)}`}
+      />
+    ))}
     <div class="today" style={`left: ${todayPct ?? 0}%`} title="今日" hidden={todayPct === null} />
   </div>
-  <div class="axis">{monthLabels.map((m) => <span style={`left: ${m.center}%`}>{m.label}</span>)}</div>
+  <div class="axis">
+    {monthLabels.map((m) => (
+      <span style={`left: ${m.center}%`}>{m.label}</span>
+    ))}
+  </div>
   <ul class="legend">
-    {
-      segments.map((s) => (
-        <li>
-          <span class="key" data-kind={s.kind} /><strong>{s.name}</strong>{range(s)}
-        </li>
-      ))
-    }
-    {
-      closureSegments.length > 0 && (
-        <li>
-          <span class="key closure-key" /><strong>クローズ</strong>
-          {closureSegments.map((c) => `${closureRange(c)}${c.reason ? `（${c.reason}）` : ""}`).join("・")}
-        </li>
-      )
-    }
+    {segments.map((s) => (
+      <li>
+        <span class="key" data-kind={s.kind} />
+        <strong>{s.name}</strong>
+        {range(s)}
+      </li>
+    ))}
+    {closureSegments.length > 0 && (
+      <li>
+        <span class="key closure-key" />
+        <strong>クローズ</strong>
+        {closureSegments
+          .map((c) => `${closureRange(c)}${c.reason ? `（${c.reason}）` : ""}`)
+          .join("・")}
+      </li>
+    )}
   </ul>
 </div>
 
@@ -147,7 +154,11 @@ const closureRange = (c: { start: string; end?: string }) => c.end === c.start ?
     background: var(--ice-300);
   }
   .closure {
-    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.88) 0 3px, rgba(255, 255, 255, 0.35) 3px 8px);
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.88) 0 3px,
+      rgba(255, 255, 255, 0.35) 3px 8px
+    );
     box-shadow: inset 0 0 0 1px rgba(16, 35, 58, 0.18);
   }
   .today {
@@ -194,7 +205,11 @@ const closureRange = (c: { start: string; end?: string }) => c.end === c.start ?
   }
   .closure-key {
     background:
-      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.88) 0 2px, rgba(255, 255, 255, 0.35) 2px 5px),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.88) 0 2px,
+        rgba(255, 255, 255, 0.35) 2px 5px
+      ),
       var(--glacier);
     box-shadow: inset 0 0 0 1px rgba(16, 35, 58, 0.18);
   }
