@@ -38,7 +38,11 @@ const row = (l: Lift) => {
     ...(l.safetyBar ? ["安全バー"] : []),
   ];
   const sub = [
-    type === "gondola" ? `${l.capacity}人乗りゴンドラ` : type === "express" ? `${l.capacity}人乗り・高速` : `${l.capacity}人乗り`,
+    type === "gondola"
+      ? `${l.capacity}人乗りゴンドラ`
+      : type === "express"
+        ? `${l.capacity}人乗り・高速`
+        : `${l.capacity}人乗り`,
     ...(l.cabin ? [cabinLabel[l.cabin]] : []),
     ...(l.hours ? [l.hours] : []),
   ].join(" · ");
@@ -53,47 +57,54 @@ const row = (l: Lift) => {
 <section id="lifts" aria-labelledby="h-lifts" class="lifts">
   <div class="card">
     <div class="head">
-      <h2 id="h-lifts" class="h2">{title}</h2>
+      <h2 id="h-lifts" class="h2">
+        {title}
+      </h2>
       <Button href={statusUrl} variant="outline">現在の運行状況（公式）</Button>
     </div>
-    {
-      groups.map((g) => (
-        <div class="group">
-          {g.name && <h3 class="h3">{g.name}</h3>}
-          {g.lifts.map(row).map((l) => (
-            <div class="row">
-              <div class="info">
-                <div class="name">
-                  <span>{l.name}</span>
-                  {l.chips.map((c) => (
-                    <span class="chip">{c}</span>
-                  ))}
-                </div>
-                <div class="sub">{l.sub}</div>
+    {groups.map((g) => (
+      <div class="group">
+        {g.name && <h3 class="h3">{g.name}</h3>}
+        {g.lifts.map(row).map((l) => (
+          <div class="row">
+            <div class="info">
+              <div class="name">
+                <span>{l.name}</span>
+                {l.chips.map((c) => (
+                  <span class="chip">{c}</span>
+                ))}
               </div>
-              <div class="bar">
-                <div class="tracks">
-                  {l.lines.map((line) => (
-                    <div class="track">
-                      <div class="tick" style={`left: ${TICK}%`} aria-hidden="true" />
-                      <div class="fill" style={`width: ${line.width}%`}>
-                        {line.tick !== null && <div class="tick" style={`left: ${line.tick}%`} aria-hidden="true" />}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <span class="value"><strong>{l.length.toLocaleString("ja-JP")}m</strong> / 約{l.minutes}分</span>
-              </div>
+              <div class="sub">{l.sub}</div>
             </div>
-          ))}
-        </div>
-      ))
-    }
+            <div class="bar">
+              <div class="tracks">
+                {l.lines.map((line) => (
+                  <div class="track">
+                    <div class="tick" style={`left: ${TICK}%`} aria-hidden="true" />
+                    <div class="fill" style={`width: ${line.width}%`}>
+                      {line.tick !== null && (
+                        <div class="tick" style={`left: ${line.tick}%`} aria-hidden="true" />
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <span class="value">
+                <strong>{l.length.toLocaleString("ja-JP")}m</strong> / 約{l.minutes}分
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
     <p class="foot">
-      乗車時間は種別の標準速度（ゴンドラ・高速 4.0m/s、固定循環 2.0m/s）からの概算です。減速運転のときは長くなります。{note}
+      乗車時間は種別の標準速度（ゴンドラ・高速 4.0m/s、固定循環
+      2.0m/s）からの概算です。減速運転のときは長くなります。{note}
     </p>
   </div>
-  <div class="extra"><slot /></div>
+  <div class="extra">
+    <slot />
+  </div>
 </section>
 
 <style>

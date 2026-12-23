@@ -12,8 +12,14 @@ const others = (await getCollection("resorts"))
 ---
 
 <section aria-labelledby="h-others" class="container others">
-  <h2 id="h-others" class="h2">その他のリゾート</h2>
-  <div class="grid">{others.map((r) => <ResortCard resort={r} compact />)}</div>
+  <h2 id="h-others" class="h2">
+    その他のリゾート
+  </h2>
+  <div class="grid">
+    {others.map((r) => (
+      <ResortCard resort={r} compact />
+    ))}
+  </div>
 </section>
 
 <style>

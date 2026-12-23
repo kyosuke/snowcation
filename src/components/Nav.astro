@@ -11,15 +11,15 @@ const { variant = "inner" } = Astro.props;
 ---
 
 <nav aria-label="メイン" class:list={["nav", variant]}>
-  {
-    variant === "inner" && (
-      <a href="/" class="brand">
-        <Image src={logo} alt="" width={56} height={56} class="mark" />
-        <span class="wordmark">snowcation</span>
-      </a>
-    )
-  }
-  <a href="https://github.com/kyosuke/snowcation" aria-label="GitHubリポジトリ" class="github"><IconGithub /></a>
+  {variant === "inner" && (
+    <a href="/" class="brand">
+      <Image src={logo} alt="" width={56} height={56} class="mark" />
+      <span class="wordmark">snowcation</span>
+    </a>
+  )}
+  <a href="https://github.com/kyosuke/snowcation" aria-label="GitHubリポジトリ" class="github">
+    <IconGithub />
+  </a>
 </nav>
 
 <style>
