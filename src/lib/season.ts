@@ -69,8 +69,10 @@ export function status(seasons: Season[], t = today()) {
     if (isOpen(season, d)) openDays.push(d);
   const [open, close] = [openDays[0], openDays.at(-1)];
   if (!open || !close)
-    return first && t < first && season?.areas.some((a) => a.closures.some((c) => !c.end))
-      ? { label: `${md(first)} オープン予定`, tone: "pre" }
+    return season?.areas.some((a) => a.closures.some((c) => !c.end))
+      ? t < first!
+        ? { label: `${md(first!)} オープン予定`, tone: "pre" }
+        : { label: "オープン延期・開始日未定", tone: "closed" }
       : { label: "シーズン前", tone: "off" };
   if (t < open) return { label: `${md(open)} オープン予定`, tone: "pre" };
   if (t <= close)

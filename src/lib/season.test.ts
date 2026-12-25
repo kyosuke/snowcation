@@ -33,6 +33,24 @@ assert.equal(label("2027-07-01"), "シーズン前");
 assert.equal(label("2027-08-01"), "シーズン前");
 assert.equal(status([], "2026-11-22").label, "シーズン前");
 
+const tazawakoDelayedOpening: Season[] = [
+  {
+    label: "26-27",
+    areas: [
+      {
+        periods: [{ name: "営業期間", kind: "on", start: "2026-12-19", end: "2027-03-28" }],
+        closures: [
+          { start: "2026-12-19", end: "2026-12-25", reason: "積雪不足" },
+          { start: "2026-12-26", reason: "オープン延期" },
+        ],
+      },
+    ],
+  },
+];
+assert.equal(status(tazawakoDelayedOpening, "2026-12-18").label, "12/19 オープン予定");
+for (const date of ["2026-12-19", "2026-12-25", "2026-12-26", "2027-01-10"])
+  assert.equal(status(tazawakoDelayedOpening, date).label, "オープン延期・開始日未定");
+
 const grandeco26_27: Season[] = [
   {
     label: "26-27",
