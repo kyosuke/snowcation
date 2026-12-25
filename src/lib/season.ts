@@ -34,6 +34,16 @@ export const todayPosition = (axisStart: number, axisEnd: number, t = today()) =
 const nextDay = (iso: string) => new Date(Date.parse(iso) + 86400000).toISOString().slice(0, 10);
 const nextSeasonAnnouncementMonth = 7;
 
+const continuesUntilUnknown = (closures: Season["areas"][number]["closures"], t: string) => {
+  let date = t;
+  while (true) {
+    const closure = closures.find((c) => c.start <= date && (!c.end || date <= c.end));
+    if (!closure) return false;
+    if (!closure.end) return true;
+    date = nextDay(closure.end);
+  }
+};
+
 /** その日にどこかのエリアが営業しているか。期間内でもクローズに入る日は休み */
 const isOpen = (season: Season, t: string) =>
   season.areas.some(
@@ -68,12 +78,17 @@ export function status(seasons: Season[], t = today()) {
   for (let d = first; d && last && d <= last; d = nextDay(d))
     if (isOpen(season, d)) openDays.push(d);
   const [open, close] = [openDays[0], openDays.at(-1)];
-  if (!open || !close)
-    return season?.areas.some((a) => a.closures.some((c) => !c.end))
-      ? t < first!
-        ? { label: `${md(first!)} オープン予定`, tone: "pre" }
-        : { label: "オープン延期・開始日未定", tone: "closed" }
-      : { label: "シーズン前", tone: "off" };
+  if (!open || !close) {
+    if (first && t < first && season?.areas.some((a) => a.closures.some((c) => !c.end)))
+      return { label: `${md(first)} オープン予定`, tone: "pre" };
+    if (
+      season?.areas.some(
+        (a) => a.periods.some((p) => p.start <= t) && continuesUntilUnknown(a.closures, t),
+      )
+    )
+      return { label: "オープン延期・開始日未定", tone: "closed" };
+    return { label: "シーズン前", tone: "off" };
+  }
   if (t < open) return { label: `${md(open)} オープン予定`, tone: "pre" };
   if (t <= close)
     return isOpen(season, t)
