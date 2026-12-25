@@ -33,6 +33,88 @@ assert.equal(label("2027-07-01"), "シーズン前");
 assert.equal(label("2027-08-01"), "シーズン前");
 assert.equal(status([], "2026-11-22").label, "シーズン前");
 
+const tazawakoDelayedOpening: Season[] = [
+  {
+    label: "26-27",
+    areas: [
+      {
+        periods: [{ name: "営業期間", kind: "on", start: "2026-12-19", end: "2027-03-28" }],
+        closures: [
+          { start: "2026-12-19", end: "2026-12-25", reason: "積雪不足" },
+          { start: "2026-12-26" },
+        ],
+      },
+    ],
+  },
+];
+assert.equal(status(tazawakoDelayedOpening, "2026-12-18").label, "12/19 オープン予定");
+for (const date of ["2026-12-19", "2026-12-25", "2026-12-26", "2027-01-10"])
+  assert.equal(status(tazawakoDelayedOpening, date).label, "オープン延期・開始日未定");
+
+const closureSeason = (areas: Season["areas"]): Season[] => [{ label: "test", areas }];
+const tazawakoPeriod = [
+  { name: "営業期間", kind: "on" as const, start: "2026-12-19", end: "2027-03-28" },
+];
+assert.equal(
+  status(
+    closureSeason([
+      {
+        periods: tazawakoPeriod,
+        closures: [
+          { start: "2026-12-19", end: "2026-12-20" },
+          { start: "2026-12-21", end: "2026-12-23" },
+          { start: "2026-12-24", end: "2026-12-25" },
+          { start: "2026-12-26" },
+        ],
+      },
+    ]),
+    "2026-12-19",
+  ).label,
+  "オープン延期・開始日未定",
+);
+const chainedClosures = [{ start: "2026-12-19", end: "2026-12-25" }, { start: "2026-12-26" }];
+assert.equal(
+  status(closureSeason([{ periods: [], closures: chainedClosures }]), "2026-12-18").label,
+  "シーズン前",
+);
+assert.equal(
+  status(closureSeason([{ periods: [], closures: chainedClosures }]), "2026-12-20").label,
+  "シーズン前",
+);
+const interruptedAreas = [
+  {
+    periods: [
+      { ...tazawakoPeriod[0], end: "2026-12-20" },
+      { ...tazawakoPeriod[0], start: "2026-12-26" },
+    ],
+    closures: [{ start: "2026-12-19", end: "2026-12-20" }, { start: "2026-12-26" }],
+  },
+];
+assert.equal(status(closureSeason(interruptedAreas), "2026-12-19").label, "シーズン前");
+assert.equal(status(closureSeason(interruptedAreas), "2026-12-23").label, "シーズン前");
+assert.equal(
+  status(closureSeason(interruptedAreas), "2026-12-26").label,
+  "オープン延期・開始日未定",
+);
+const separateAreas = [
+  {
+    periods: [{ ...tazawakoPeriod[0], end: "2026-12-20" }],
+    closures: [{ start: "2026-12-19", end: "2026-12-20" }],
+  },
+  { periods: [{ ...tazawakoPeriod[0], start: "2026-12-21" }], closures: [{ start: "2026-12-21" }] },
+];
+assert.equal(status(closureSeason(separateAreas), "2026-12-19").label, "シーズン前");
+assert.equal(status(closureSeason(separateAreas), "2026-12-21").label, "オープン延期・開始日未定");
+const gapClosures = [{ start: "2026-12-19", end: "2026-12-20" }, { start: "2026-12-26" }];
+assert.equal(
+  status(closureSeason([{ periods: tazawakoPeriod, closures: gapClosures }]), "2026-12-19").label,
+  "12/21 オープン予定",
+);
+assert.equal(
+  status(closureSeason([{ periods: tazawakoPeriod, closures: gapClosures }]), "2026-12-22").label,
+  "営業中",
+);
+
 const grandeco26_27: Season[] = [
   {
     label: "26-27",
@@ -64,7 +146,6 @@ assert.equal(status(grandeco26_27, "2026-12-26").label, "営業中");
 const period = [{ name: "全面", kind: "on" as const, start: "2026-12-01", end: "2026-12-31" }];
 const oneDay = { start: "2026-12-18", end: "2026-12-18" };
 const multiDay = { start: "2026-12-17", end: "2026-12-19" };
-const closureSeason = (areas: Season["areas"]): Season[] => [{ label: "test", areas }];
 assert.deepEqual(
   status(
     closureSeason([{ periods: period, closures: [{ start: "2026-12-01", end: "2026-12-01" }] }]),
