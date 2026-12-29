@@ -15,8 +15,8 @@
     "test": "node src/lib/season.test.ts"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
-    "astro": "^7.5.2"
+    "@astrojs/mdx": "^8.2.1",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@iconify-json/material-symbols-light": "^1.2.104",
